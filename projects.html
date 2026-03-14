@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Work — Vibritt</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Projects Specific Styles */
+    .projects-hero {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 6rem;
+    }
+
+    .projects-title {
+      font-size: clamp(5rem, 15vw, 18rem);
+      font-weight: 600;
+      line-height: 0.85;
+      text-transform: uppercase;
+      letter-spacing: -0.05em;
+      margin-left: -5px;
+    }
+
+    .project-showcase {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-info {
+      position: absolute;
+      bottom: clamp(2rem, 5vh, 4rem);
+      left: 5%;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .project-index {
+      font-size: 1.5rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .project-name {
+      font-size: clamp(3rem, 6vw, 8rem);
+      font-weight: 600;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .project-role {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-top: 1rem;
+    }
+
+    .horizontal-gallery-container {
+      width: 300vw;
+      height: 100%;
+      display: flex;
+      flex-wrap: nowrap;
+    }
+
+    .gallery-panel {
+      width: 100vw;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .gallery-image-wrapper {
+      width: 80vw;
+      height: 80vh;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-panel {
+        padding: 1rem;
+      }
+
+      .gallery-image-wrapper {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+      }
+
+      .gallery-image-wrapper picture img,
+      .gallery-image-wrapper img {
+        object-position: center top;
+        object-fit: contain;
+        transform: none;
+      }
+    }
+
+    .gallery-image-wrapper picture img,
+    .gallery-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav dom-nav" id="nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo" id="nav-logo" aria-label="Vibritt Home">
+        <svg viewBox="0 0 821 306" xmlns="http://www.w3.org/2000/svg">
+          <path fill="currentColor"
+            d="M136.194595,227.118134 C135.402588,225.546295 134.434006,224.037766 133.844452,222.393341 C119.530579,182.468552 105.253090,142.530701 90.978142,102.591957 C84.498650,84.463524 78.038567,66.328163 71.686089,48.522263 C66.890457,48.522263 62.543442,48.522263 58.185116,48.522263 C58.236462,49.293266 58.185024,49.641861 58.289730,49.934605 C78.118309,105.372505 97.945702,160.810837 117.821167,216.231934 C119.368507,220.546570 120.136147,226.439804 123.293999,228.518005 C126.549477,230.660416 132.285751,229.033188 137.866348,229.167908 C139.698395,229.171753 141.575897,228.916412 143.353928,229.228256 C148.586075,230.145935 150.564331,227.828659 152.300720,222.903000 C172.123062,166.672165 192.263947,110.553619 212.317001,54.404099 C213.019104,52.438175 213.691864,50.461773 214.519348,48.085136 C210.903427,48.085136 207.906723,48.215984 204.926804,48.048355 C201.942490,47.880486 200.532120,48.556503 199.344772,51.914566 C178.695618,110.314308 157.784943,168.621567 136.194595,227.118134" />
+          <path fill="currentColor"
+            d="M560.867432,146.000000 C560.881042,162.497650 560.771973,178.496628 560.942017,194.492615 C561.121643,211.382065 567.416992,217.620773 584.366028,217.786118 C598.862610,217.927551 613.361694,217.816803 627.859680,217.817596 C629.641846,217.817688 631.423950,217.817612 633.508179,217.817612 C633.508179,221.808762 633.508179,225.203079 633.508179,228.800613 C632.268921,228.954865 631.311218,229.179504 630.354065,229.177551 C612.857361,229.142044 595.357239,229.265976 577.865356,228.947357 C568.448669,228.775803 559.580261,226.458130 553.771790,218.123978 C549.232178,211.610291 547.916565,204.039093 547.898560,196.274078 C547.827820,165.778519 547.706726,135.281311 547.992188,104.788330 C548.042175,99.452240 546.369690,98.221222 541.494019,98.563797 C535.891846,98.957420 530.240784,98.655136 524.324585,98.655136 C524.324585,94.716621 524.324585,91.281013 524.324585,86.967339 C530.256287,86.967339 536.352966,86.682190 542.408142,87.061241 C546.921265,87.343758 548.074036,85.764343 547.950684,81.405174 C547.644775,70.596031 547.850159,59.772419 547.850159,48.173965 C551.618591,48.173965 555.083923,47.870770 558.432556,48.362202 C559.413208,48.506111 560.726257,50.894711 560.756165,52.278919 C560.961304,61.773197 560.865906,71.273956 560.867249,80.772621 C560.867493,82.577950 560.867310,84.383286 560.867310,86.577026 C591.999084,86.577026 622.714050,86.577026 654.146423,86.577026 C654.146423,83.390091 654.146362,80.285423 654.146362,77.180748 C654.146362,69.848442 654.145142,62.516136 654.146790,55.183830 C654.148376,48.117756 654.180542,48.523052 661.120056,47.995651 C666.530396,47.584469 667.535706,49.676712 667.351318,54.507069 C667.002075,63.659134 667.451904,72.840500 667.156860,81.996384 C667.026184,86.050339 668.400146,87.074249 672.273315,87.043571 C692.769165,86.881256 713.266968,86.967560 733.764099,86.967674 C735.582886,86.967690 737.401672,86.967682 739.693237,86.967682 C739.693237,90.788292 739.693237,94.330048 739.693237,98.655426 C737.971619,98.655426 736.208618,98.655434 734.445618,98.655426 C713.948486,98.655350 693.449524,98.800652 672.955566,98.546532 C668.204773,98.487625 667.128662,100.058098 667.157532,104.536537 C667.340393,132.864731 667.243164,161.194672 667.265625,189.524033 C667.267334,191.685318 667.439697,193.849365 667.599487,196.007187 C668.814819,212.415283 674.385986,217.678543 690.965210,217.795898 C705.295898,217.897354 719.627747,217.817474 733.959106,217.817764 C735.766296,217.817795 737.573486,217.817764 739.769043,217.817764 C739.769043,221.612320 739.769043,225.005188 739.769043,228.698059 C738.856873,228.859039 737.922119,229.167587 736.987366,229.167633 C720.490173,229.168549 703.987610,229.387222 687.497070,229.041718 C664.411865,228.558060 654.481567,218.581085 654.256531,195.338882 C653.966003,165.345856 654.160583,135.348114 654.146545,105.352402 C654.145630,103.382393 654.146484,101.412376 654.146484,98.997421 C652.125366,98.864731 650.530029,98.669746 648.934570,98.668663 C621.443665,98.650108 593.951721,98.777283 566.462830,98.540398 C561.658142,98.498993 560.685669,100.094398 560.770996,104.508888 C561.034912,118.168114 560.867432,131.835678 560.867432,146.000000" />
+          <path fill="currentColor"
+            d="M270.319519,208.608673 C268.821777,206.458847 267.541687,204.604874 266.261566,202.750900 C265.890381,202.822632 265.519196,202.894363 265.148010,202.966095 C265.148010,211.478302 265.148010,219.990494 265.148010,228.830933 C260.511719,228.830933 256.621735,228.830933 252.398682,228.830933 C252.398682,168.748978 252.398682,108.850853 252.398682,48.548164 C256.238403,48.548164 260.138916,48.548164 264.669739,48.548164 C264.669739,70.273804 264.669739,92.148277 264.669739,114.463463 C265.758423,114.008232 266.371155,113.954315 266.537598,113.653481 C275.821991,96.872787 290.718231,88.436600 309.058441,85.487221 C323.864136,83.106232 338.628937,83.696404 353.037964,88.153511 C374.412750,94.765343 388.383148,108.904114 394.392761,130.451065 C399.793457,149.814819 399.944946,169.353912 393.525085,188.498657 C387.230804,207.268692 374.833130,220.662964 355.703705,226.804871 C334.187469,233.713120 312.579651,234.654266 291.313354,225.613235 C282.872284,222.024628 275.961151,216.341263 270.319519,208.608673 M380.131653,127.540901 C374.929932,113.242065 364.430908,104.931953 350.170929,100.630608 C337.640533,96.850983 324.828186,96.621552 312.111023,98.200066 C289.691711,100.982841 273.462982,110.950569 267.347137,135.815369 C263.680115,150.724243 264.003082,165.855621 267.606781,180.796555 C272.313202,200.309280 284.375275,212.319244 304.240662,216.485626 C317.972198,219.365540 331.673431,219.555298 345.349518,216.738785 C363.640961,212.971802 376.451538,202.461533 381.659882,184.298080 C387.013824,165.626755 386.595245,146.819199 380.131653,127.540901" />
+          <path fill="currentColor"
+            d="M488.869080,86.996536 C490.806610,87.088547 492.259094,87.180527 493.889771,87.283791 C493.889771,91.050293 493.889771,94.494804 493.889771,98.652924 C489.299835,98.652924 484.846588,98.457512 480.416840,98.697090 C473.118652,99.091789 465.666901,98.972244 458.578186,100.475822 C438.041840,104.831749 428.063354,119.392006 424.163757,138.783234 C422.664093,146.240540 421.929474,153.954056 421.807281,161.566254 C421.478271,182.059738 421.666779,202.561508 421.650238,223.059998 C421.648804,224.863846 421.650085,226.667694 421.650085,228.801514 C417.109436,228.801514 413.056732,228.801514 408.720001,228.801514 C408.720001,181.555679 408.720001,134.481079 408.720001,87.201553 C412.987244,87.201553 416.944916,87.201553 421.403992,87.201553 C421.403992,94.880905 421.403992,102.478683 421.403992,110.024826 C422.193268,110.113831 422.664001,110.277367 422.748505,110.160812 C435.268036,92.895729 453.181732,87.427124 473.385437,87.012039 C478.382965,86.909363 483.384399,86.996574 488.869080,86.996536" />
+          <path fill="currentColor"
+            d="M512.722595,139.000031 C512.722412,169.240067 512.722412,198.980103 512.722412,228.935303 C508.117401,228.935303 504.170868,228.935303 499.841370,228.935303 C499.841370,181.650970 499.841370,134.505188 499.841370,87.167946 C504.038055,87.167946 507.997711,87.167946 512.722778,87.167946 C512.722778,104.353195 512.722778,121.426605 512.722595,139.000031" />
+          <path fill="currentColor"
+            d="M223.198044,214.992218 C223.198166,172.248123 223.198166,130.002121 223.198166,87.368919 C227.585892,87.368919 231.609802,87.368919 235.909348,87.368919 C235.909348,134.526184 235.909348,181.528275 235.909348,228.840973 C231.754837,228.840973 227.837692,228.840973 223.197922,228.840973 C223.197922,224.360001 223.197922,219.925140 223.198044,214.992218" />
+          <path fill="currentColor"
+            d="M236.238708,55.758495 C236.158600,57.345329 236.078506,58.491997 235.989426,59.767334 C231.851913,59.767334 227.877029,59.767334 223.564316,59.767334 C223.564316,56.021259 223.564316,52.305588 223.564316,48.322338 C227.677292,48.322338 231.761810,48.322338 236.238724,48.322338 C236.238724,50.694794 236.238724,53.006561 236.238708,55.758495" />
+          <path fill="currentColor"
+            d="M504.186523,48.059624 C507.121643,48.059616 509.595398,48.059616 512.356384,48.059616 C512.356384,52.054630 512.356384,55.772034 512.356384,59.703362 C508.244995,59.703362 504.305176,59.703362 499.999207,59.703362 C499.999207,56.037937 499.999207,52.332504 499.999207,48.271725 C501.196869,48.203548 502.460999,48.131588 504.186523,48.059624" />
+        </svg>
+      </a>
+      <div class="nav-hamburger" id="nav-hamburger" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link" style="opacity:1;">Home</a></li>
+        <li><a href="projects.html" class="nav-link" style="opacity:1; color: var(--text-primary);">Selected Work</a>
+        </li>
+        <li><a href="about.html" class="nav-link" style="opacity:1;">Studio & About</a></li>
+        <li><a href="mailto:hello@vibritt.co" class="nav-link cta-link" style="opacity:1;">Start a project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="projects-hero">
+    <div class="container">
+      <h1 class="projects-title">Selected<br>Work</h1>
+    </div>
+  </section>
+
+  <!-- Project 1: Dark Grimoiri -->
+  <section class="project-showcase" id="project-1">
+    <div class="project-info">
+      <div class="project-index">01</div>
+      <h2 class="project-name">Dark Grimoiri</h2>
+      <div class="project-role">Fantasy Book Store</div>
+    </div>
+    <div class="horizontal-gallery-container panel-container" style="width: 400vw;">
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <picture>
+            <img src="assets/dark-grimoiri-desktop-1.png" alt="Dark Grimoiri Home" class="para-img">
+          </picture>
+        </div>
+      </div>
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/dark-grimoiri-desktop-2.png" alt="Dark Grimoiri Collection" class="para-img">
+        </div>
+      </div>
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/dark-grimoiri-desktop-3.png" alt="Dark Grimoiri Product" class="para-img">
+        </div>
+      </div>
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/dark-grimoiri-desktop-4.png" alt="Dark Grimoiri Checkout" class="para-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project 2: 28-degree-salon -->
+  <section class="project-showcase" id="project-2">
+    <div class="project-info">
+      <div class="project-index">02</div>
+      <h2 class="project-name">28 Degree Salon</h2>
+      <div class="project-role">Premium Salon Chain in Delhi</div>
+    </div>
+    <div class="horizontal-gallery-container panel-container" style="width: 300vw;">
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/28-degree-salon-desktop-1.png" alt="28 Degree Salon Home" class="para-img">
+        </div>
+      </div>
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/28-degree-salon-desktop-2.png" alt="28 Degree Salon Services" class="para-img">
+        </div>
+      </div>
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/28-degree-salon-desktop-3.png" alt="28 Degree Salon Location" class="para-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project 3: Springdale School -->
+  <section class="project-showcase" id="project-3">
+    <div class="project-info">
+      <div class="project-index">03</div>
+      <h2 class="project-name">Springfield</h2>
+      <div class="project-role">Educational Institution</div>
+    </div>
+    <div class="horizontal-gallery-container panel-container" style="width: 400vw;">
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/springdales-school-desktop-1.png" alt="Springdale School Home" class="para-img">
+        </div>
+      </div>
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/springdales-school-desktop-2.png" alt="Springdale School About" class="para-img">
+        </div>
+      </div>
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/springdales-school-desktop-3.png" alt="Springdale School Admissions" class="para-img">
+        </div>
+      </div>
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/springdales-school-desktop-4.png" alt="Springdale School Life" class="para-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project 4: Serene Dental Clinic -->
+  <section class="project-showcase" id="project-4" style="margin-bottom: 0;">
+    <div class="project-info">
+      <div class="project-index">04</div>
+      <h2 class="project-name">Serene Dental</h2>
+      <div class="project-role">Dental Clinic based in Delhi</div>
+    </div>
+    <div class="horizontal-gallery-container panel-container" style="width: 300vw;">
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/serene-detnal-clinic-desktop-1.png" alt="Serene Dental Clinic Home" class="para-img">
+        </div>
+      </div>
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/serene-detnal-clinic-desktop-2.png" alt="Serene Dental Clinic Services" class="para-img">
+        </div>
+      </div>
+      <div class="gallery-panel">
+        <div class="gallery-image-wrapper">
+          <img src="assets/serene-detnal-clinic-desktop-3.png" alt="Serene Dental Clinic Contact" class="para-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="page-transition.js"></script>
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+        return;
+      }
+      gsap.registerPlugin(ScrollTrigger);
+
+
+      // Horizontal Scroll Galleries
+      const showcases = document.querySelectorAll('.project-showcase');
+
+      showcases.forEach((showcase) => {
+        const container = showcase.querySelector('.panel-container');
+        const panels = showcase.querySelectorAll('.gallery-panel');
+        const info = showcase.querySelector('.project-info');
+
+        // Pin the showcase and scroll horizontally
+        gsap.to(container, {
+          xPercent: -100 * (panels.length - 1) / panels.length,
+          ease: "none",
+          scrollTrigger: {
+            trigger: showcase,
+            pin: true,
+            scrub: 1,
+            end: () => "+=" + showcase.offsetWidth * 2
+          }
+        });
+
+        // Parallax effect on images
+        panels.forEach((panel) => {
+          const img = panel.querySelector('img');
+          gsap.fromTo(img,
+            { x: -50 },
+            {
+              x: 50,
+              ease: "none",
+              scrollTrigger: {
+                trigger: panel,
+                containerAnimation: gsap.getById(showcase.id),
+                start: "left right",
+                end: "right left",
+                scrub: true
+              }
+            }
+          );
+        });
+
+        // Fade out titles when scrolling horizontally
+        gsap.to(info, {
+          opacity: 0,
+          x: -50,
+          ease: "none",
+          scrollTrigger: {
+            trigger: showcase,
+            start: "top top",
+            end: () => "+=" + (showcase.offsetWidth / 2),
+            scrub: true
+          }
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
